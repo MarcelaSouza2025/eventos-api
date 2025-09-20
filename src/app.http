@@ -1,0 +1,93 @@
+### 🔹 Healthcheck
+GET http://localhost:3000/api/health
+
+### 🔹 Registrar usuário Admin
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@example.com",
+  "password": "123456",
+  "role": "ADMIN"
+}
+
+### 🔹 Registrar usuário comum
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "João",
+  "email": "joao@example.com",
+  "password": "123456"
+}
+
+### 🔹 Login Admin
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "123456"
+}
+
+### 🔹 Login User
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "joao@example.com",
+  "password": "123456"
+}
+
+### 🔹 Criar evento (Admin)
+POST http://localhost:3000/api/events
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Festa de Aniversário",
+  "description": "Festa no salão",
+  "location": "Rua das Flores, 123",
+  "startsAt": "2025-10-01T20:00:00Z"
+}
+
+### 🔹 Listar eventos (User ou Admin)
+GET http://localhost:3000/api/events
+Authorization: Bearer {{userToken}}
+
+### 🔹 Buscar evento por ID
+GET http://localhost:3000/api/events/{{eventId}}
+Authorization: Bearer {{userToken}}
+
+### 🔹 Adicionar convidado (Admin)
+POST http://localhost:3000/api/events/{{eventId}}/guests
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Maria",
+  "email": "maria@example.com",
+  "phone": "999999999"
+}
+
+### 🔹 Listar convidados (Admin)
+GET http://localhost:3000/api/events/{{eventId}}/guests
+Authorization: Bearer {{adminToken}}
+
+### 🔹 Atualizar status do convidado (User ou Admin)
+PATCH http://localhost:3000/api/events/guests/{{guestId}}
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "status": "CONFIRMED"
+}
+
+### 🔹 Deletar convidado (Admin)
+DELETE http://localhost:3000/api/events/guests/{{guestId}}
+Authorization: Bearer {{adminToken}}
+
+### 🔹 Deletar evento (Admin)
+DELETE http://localhost:3000/api/events/{{eventId}}
+Authorization: Bearer {{adminToken}}
